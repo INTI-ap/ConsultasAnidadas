@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Taller de Consultas Anidadas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .university {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .faculty {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .workshop-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .subject {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .team {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+            position: relative;
+        }
+        
+        .member {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .card-title i {
+            margin-right: 15px;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        .card-content {
+            color: #555;
+            flex-grow: 1;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .card-content li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 35px;
+            font-size: 1.05rem;
+        }
+        
+        .card-content li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .code-block {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            margin: 20px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        /* SECCIÓN DE RESULTADOS MEJORADA */
+        .results-section {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+        
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--success-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .result-icon {
+            font-size: 2.5rem;
+            color: var(--success-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .result-desc {
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        .result-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--success-color);
+            color: white;
+            padding: 10px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: auto;
+        }
+        
+        .conclusion-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .conclusion-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+        }
+        
+        .conclusion-title i {
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .repository {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .repository::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+        
+        .repository h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .repository p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #666;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .repo-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .repo-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.6);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #7f8c8d;
+            font-size: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        @media (max-width: 1200px) {
+            .infographic-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .infographic-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .workshop-title {
+                font-size: 2rem;
+            }
+            
+            .university {
+                font-size: 1.6rem;
+            }
+            
+            .faculty {
+                font-size: 1.3rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 15px;
+            }
+            
+            .workshop-title {
+                font-size: 1.6rem;
+            }
+            
+            .university {
+                font-size: 1.4rem;
+            }
+            
+            .member {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="university">UNIVERSIDAD ANDINA DEL CUSCO</div>
+            <div class="faculty">FACULTAD DE INGENIERÍA Y ARQUITECTURA</div>
+            <h1 class="workshop-title">Taller 2.4. Consultas Anidadas</h1>
+            <div class="subject">ASIGNATURA: Modelado de base de datos</div>
+            <div class="subject">DOCENTE: Espetia Huamanga Hugo</div>
+            
+            <div class="team">
+                <div class="member">ANDIA PALOMINO RODRIGO 023100172b</div>
+                <div class="member">QUISPE SIERRA ALEX JEANPIER 022200823f</div>
+            </div>
+        </header>
+        
+        <div class="infographic-grid">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-bullseye"></i> Objetivos Específicos</h2>
+                <div class="card-content">
+                    <ul>
+                        <li>Identificar casos apropiados para consultas anidadas</li>
+                        <li>Implementar subconsultas en SELECT, FROM, WHERE y HAVING</li>
+                        <li>Diferenciar entre consultas correlacionadas y no correlacionadas</li>
+                        <li>Aplicar operadores como IN, NOT IN, EXISTS, NOT EXISTS, ANY, SOME y ALL</li>
+                        <li>Analizar el rendimiento de las consultas</li>
+                        <li>Adaptar consultas para SQL Server y MySQL</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-code"></i> Tipos de Subconsultas</h2>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Subconsultas en WHERE:</strong> Uso de operadores IN, NOT IN, EXISTS y NOT EXISTS</li>
+                        <li><strong>Subconsultas en SELECT:</strong> Para obtener valores agregados o calculados</li>
+                        <li><strong>Subconsultas en FROM:</strong> Uso de resultados como tablas temporales</li>
+                        <li><strong>Operadores ANY, SOME y ALL:</strong> Comparaciones con conjuntos de resultados</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-cogs"></i> Funciones SQL Implementadas</h2>
+                <div class="card-content">
+                    <h3>fn_GetCarreraByCodAlumno</h3>
+                    <p>Devuelve el nombre de la carrera según código de alumno</p>
+                    
+                    <h3>fn_GetAlumnosByCodCarrera</h3>
+                    <p>Retorna tabla con alumnos de una carrera específica</p>
+                    
+                    <div class="code-block">
+                        CREATE FUNCTION dbo.fn_GetCarreraByCodAlumno(@CodAlumno CHAR(5))<br>
+                        RETURNS VARCHAR(50)<br>
+                        AS<br>
+                        BEGIN<br>
+                        &nbsp;&nbsp;DECLARE @Carrera VARCHAR(50);<br>
+                        &nbsp;&nbsp;SELECT @Carrera = C.Carrera<br>
+                        &nbsp;&nbsp;FROM TAlumno A<br>
+                        &nbsp;&nbsp;INNER JOIN TCarrera C ON A.CodCarrera = C.CodCarrera<br>
+                        &nbsp;&nbsp;WHERE A.CodAlumno = @CodAlumno;<br>
+                        &nbsp;&nbsp;RETURN ISNULL(@Carrera, 'Carrera no encontrada');<br>
+                        END;
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card results-section">
+                <h2 class="card-title"><i class="fas fa-chart-bar"></i> Resultados Obtenidos</h2>
+                <div class="card-content">
+                    <div class="results-container">
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3 class="result-title">Consulta con IN</h3>
+                            <p class="result-desc">Recuperar empleados cuyo departamento está en una lista obtenida por subconsulta</p>
+                            <div class="result-status">
+                                <i class="fas fa-check-circle"></i> &nbsp; CORRECTO
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3 class="result-title">Consulta con EXISTS</h3>
+                            <p class="result-desc">Verificar la existencia de registros relacionados en tablas vinculadas</p>
+                            <div class="result-status">
+                                <i class="fas fa-check-circle"></i> &nbsp; CORRECTO
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3 class="result-title">Subconsulta en SELECT</h3>
+                            <p class="result-desc">Calcular el promedio de sueldos por departamento dentro de una misma consulta</p>
+                            <div class="result-status">
+                                <i class="fas fa-check-circle"></i> &nbsp; CORRECTO
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h3 class="result-title">Subconsulta Correlacionada</h3>
+                            <p class="result-desc">Filtrar registros basados en datos dependientes de la tabla externa</p>
+                            <div class="result-status">
+                                <i class="fas fa-check-circle"></i> &nbsp; CORRECTO
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i class="fas fa-filter"></i>
+                            </div>
+                            <h3 class="result-title">Uso de ANY y ALL</h3>
+                            <p class="result-desc">Realizar comparaciones con conjuntos de valores resultantes de subconsultas</p>
+                            <div class="result-status">
+                                <i class="fas fa-check-circle"></i> &nbsp; CORRECTO
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-exchange-alt"></i> Adaptación Multi-SGBD</h2>
+                <div class="card-content">
+                    <p>Diferencias consideradas entre SQL Server y MySQL:</p>
+                    <ul>
+                        <li>Declaración de funciones (CREATE FUNCTION y retorno de tablas)</li>
+                        <li>Sintaxis de alias y concatenaciones</li>
+                        <li>Uso de ISNULL() vs IFNULL()</li>
+                    </ul>
+                    <p>El código fue ajustado para asegurar portabilidad entre ambos sistemas gestores.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-folder-open"></i> Estructura del Repositorio</h2>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Carpeta Scripts/</strong>: Archivos SQL clasificados por tipo de subconsulta y función</li>
+                        <li><strong>README.md</strong>: Explicaciones, ejemplos y pasos de ejecución</li>
+                        <li><strong>Carpeta Casos de prueba/</strong>: Datos simulados para verificar comportamiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-clipboard-check"></i> Conclusiones</h2>
+            <div class="card-content">
+                <div class="conclusion-item">
+                    <div class="conclusion-title"><i class="fas fa-trophy"></i> Logros Alcanzados</div>
+                    <p>Se comprendió y aplicó de manera efectiva el uso de subconsultas y funciones en SQL. Se logró la adaptación de código entre distintos sistemas gestores (SQL Server y MySQL). El trabajo desarrollado refuerza la comprensión de las relaciones entre tablas y el uso de consultas avanzadas.</p>
+                </div>
+                
+                <div class="conclusion-item">
+                    <div class="conclusion-title"><i class="fas fa-exclamation-triangle"></i> Dificultades Encontradas</div>
+                    <p>La sintaxis de los operadores EXISTS y NOT EXISTS requirió mayor análisis para evitar errores lógicos. Algunas consultas correlacionadas evidenciaron impacto en el rendimiento.</p>
+                </div>
+                
+                <div class="conclusion-item">
+                    <div class="conclusion-title"><i class="fas fa-lightbulb"></i> Sugerencias para Futuras Mejoras</div>
+                    <p>Evaluar el rendimiento mediante EXPLAIN (MySQL) y Execution Plan (SQL Server). Implementar CTE (Common Table Expressions) como alternativa a subconsultas complejas. Analizar el impacto de índices y estrategias de optimización.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="repository">
+            <h2>Repositorio y Recursos</h2>
+            <p>Todo el código y documentación del proyecto están disponibles en nuestro repositorio de GitHub:</p>
+            <a href="https://github.com/drax3l/consulta_anidadas_BDAcademico" target="_blank" class="repo-link">
+                <i class="fab fa-github"></i> Ver en GitHub
+            </a>
+        </div>
+        
+        <footer>
+            <p>Universidad Andina del Cusco - Facultad de Ingeniería y Arquitectura</p>
+            <p>Taller 2.4: Consultas Anidadas - Modelado de Base de Datos</p>
+            <p>&copy; 2023 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Efecto de aparición gradual para las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Efecto para las tarjetas de resultados
+            const resultCards = document.querySelectorAll('.result-card');
+            resultCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.9)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                }, 1000 + index * 150);
+            });
+            
+            // Efecto para el enlace del repositorio
+            const repoLink = document.querySelector('.repo-link');
+            repoLink.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            repoLink.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
